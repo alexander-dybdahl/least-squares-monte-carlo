@@ -52,6 +52,7 @@ All example parameters (stock price, strike, volatility, etc.) are set in `confi
    - `lsm` — LSM Monte Carlo pricing
    - `regression` — LSM with different regression approaches
    - `dividends` — Binomial tree with discrete dividends and plots
+   - `mcdonald` — Recreates the textbook example from McDonald (2014), page 354, using the exact paths and parameters
 
    **Examples:**
    ```bash
@@ -62,6 +63,15 @@ All example parameters (stock price, strike, volatility, etc.) are set in `confi
 
 3. **View Plots:**
    - Plots are saved in the `plots/` directory. Open them to visualize results (e.g., binomial trees, exercise histograms).
+
+### McDonald (2014) Textbook Example
+
+To reproduce the LSM example from page 354 of McDonald (2014), run:
+
+```bash
+python main.py --analysis mcdonald
+```
+This uses the exact paths and parameters from the book to verify the implementation against the published result.
 
 ## Extending the Project
 

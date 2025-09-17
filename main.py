@@ -53,16 +53,33 @@ def run_dividends():
         option_price = option_binomial_pre_paid(S0_plot, K_plot, T_plot, r_plot, q_plot, sigma_plot, n_plot, D_plot, TD, option_type='call', option_style='american', tree=False)
         print(f"Option price (TD={TD:.2f}): {option_price}")
 
+def run_mcdonald_example():
+    print("\nRecreating McDonald (2014) textbook example (page 354):")
+    paths = np.array([
+        [1.0, 1.09, 1.08, 1.34],
+        [1.0, 1.16, 1.26, 1.54],
+        [1.0, 1.22, 1.07, 1.03],
+        [1.0, 0.93, 0.97, 0.92],
+        [1.0, 1.11, 1.56, 1.52],
+        [1.0, 0.76, 0.77, 0.90],
+        [1.0, 0.92, 0.84, 1.01],
+        [1.0, 0.88, 1.22, 1.34]
+    ])
+    price, exercise_times = longstaff_schwartz_lsm(paths, 1.1, 0.06, 3, 3, option_type='put')
+    print(f"LSM price (put, McDonald example): {price}")
+    print(f"Exercise times: {exercise_times}")
+
 def run_all():
     run_binomial()
     run_black_scholes()
     run_lsm()
     run_regression()
     run_dividends()
+    run_mcdonald_example()
 
 def main():
     parser = argparse.ArgumentParser(description="Run option pricing analyses.")
-    parser.add_argument('--analysis', type=str, default='all', choices=['all', 'binomial', 'black-scholes', 'lsm', 'regression', 'dividends'], help='Which analysis to run')
+    parser.add_argument('--analysis', type=str, default='all', choices=['all', 'binomial', 'black-scholes', 'lsm', 'regression', 'dividends', 'mcdonald'], help='Which analysis to run')
     args = parser.parse_args()
     if args.analysis == 'all':
         run_all()
@@ -76,6 +93,8 @@ def main():
         run_regression()
     elif args.analysis == 'dividends':
         run_dividends()
+    elif args.analysis == 'mcdonald':
+        run_mcdonald_example()
 
 if __name__ == "__main__":
     main()
